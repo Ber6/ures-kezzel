@@ -25,6 +25,7 @@
 ]}
 </script>
 <script src="config.js"></script>
+<script src="i18n.js"></script>
 <script>
   // A régi GitHub Pages címről átirányítunk a végleges címre, hogy csak egy cím legyen használatban
   // (a belépési és jelszó-visszaállító linkek csak ugyanazon a címen működnek, ahol kérték őket).
@@ -86,6 +87,11 @@ main,header,footer{position:relative;z-index:2}
 /* menü: ha nem fér ki egy sorban, lenyitható lesz (a JS teszi rá a .compact osztályt) */
 .logo,.nav ul,.nav .btn{flex-shrink:0;white-space:nowrap}
 .nav-inner{gap:clamp(1rem,2vw,2rem)}
+.lang-select{flex:none;appearance:none;-webkit-appearance:none;min-height:44px;padding:.4rem 1.6rem .4rem .7rem;border-radius:12px;border:1.5px solid var(--line);background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23b7bdd6' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right .55rem center/10px;color:var(--paper);font:600 .9rem var(--body);cursor:pointer}
+.lang-select option{background:var(--night);color:var(--paper)}
+.nav.compact .lang-select{margin-left:auto}
+.nav.compact .lang-select + .btn{margin-left:0}
+@media (max-width: 560px){ .nav.compact .lang-select + .btn{display:none} }
 .burger{display:none;appearance:none;width:44px;height:44px;flex:none;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--paper);cursor:pointer;place-items:center}
 .burger svg{width:22px;height:22px}
 .burger .x{display:none}
@@ -563,6 +569,9 @@ fieldset.sv-q > legend ~ *{clear:both}
       <li data-auth="admin" hidden><a href="#/admin">Admin</a></li>
       <li data-auth="in" hidden><button type="button" class="navbtn" id="logout">Kijelentkezés</button></li>
     </ul>
+    <select id="lang-select" class="lang-select" aria-label="Nyelv / Language / Sprache">
+      <option value="hu">HU</option><option value="en">EN</option><option value="de">DE</option>
+    </select>
     <a class="btn btn-primary" href="#/arak" data-cta="nav">Foglalás</a>
     <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="nav-menu" aria-label="Menü">
       <svg class="bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
